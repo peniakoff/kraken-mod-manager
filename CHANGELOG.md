@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-15
+
 ### Added
 - Installs and uninstalls share one queue and run one at a time in the order you add them; the queue stays after a page reload, and jobs that have not started can be removed.
 
@@ -18,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Web pages open in your browser can no longer use Kraken's local service. Requests must be addressed to `127.0.0.1` or `localhost`, which blocks DNS rebinding attacks that could browse folders, change settings or install and remove mods, and changes are accepted only from Kraken's own page, which blocks cross-site form posts. Both are answered with 403.
+
+### Known limitations
+- The queue lives in the running Kraken process: closing Kraken drops jobs that have not started, and an install that was running is undone at the next start as before.
+- A running job cannot be cancelled; only jobs that have not started can be removed.
+- Programs that send requests to Kraken's local API from a web page on another origin are refused; command-line clients such as curl still work.
+- Only the Linux binary is attached to the release. Windows and macOS binaries are built locally with `pnpm package:sea` and are still not code-signed, so Gatekeeper and Windows SmartScreen may warn on first launch.
 
 ## [0.7.0] - 2026-11-06
 
