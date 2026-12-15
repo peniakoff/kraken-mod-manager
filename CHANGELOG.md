@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `POST /api/v1/mods/:identifier/uninstall` now answers 202 with a queued job instead of the removed list; `GET /api/v1/jobs`, `DELETE /api/v1/jobs/:jobId` and `POST /api/v1/jobs/clear-finished` manage the queue.
 - CI and release builds now produce only the Linux binary; Windows and macOS binaries are no longer built on GitHub or attached to releases. Build them locally with `pnpm package:sea`.
 
+### Security
+- Web pages open in your browser can no longer use Kraken's local service. Requests must be addressed to `127.0.0.1` or `localhost`, which blocks DNS rebinding attacks that could browse folders, change settings or install and remove mods, and changes are accepted only from Kraken's own page, which blocks cross-site form posts. Both are answered with 403.
+
 ## [0.7.0] - 2026-11-06
 
 ### Added
