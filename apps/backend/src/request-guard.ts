@@ -64,7 +64,8 @@ export function localRequestGuard(): express.RequestHandler {
 }
 
 function normalizeLoopbackHost(host: string): string | undefined {
-  if (!loopbackHostPattern.test(host)) {
+  // canParse also rejects ports above 65535, which the pattern lets through.
+  if (!loopbackHostPattern.test(host) || !URL.canParse(`http://${host}`)) {
     return undefined;
   }
   // URL drops the default port and lower-cases, matching how Origin is parsed.

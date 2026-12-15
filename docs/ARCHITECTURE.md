@@ -35,10 +35,10 @@ request also passes a guard (`apps/backend/src/request-guard.ts`):
 - The `Host` header must name `127.0.0.1`, `localhost` or `[::1]` (any port).
   This defeats DNS rebinding, where a foreign hostname is re-pointed at
   127.0.0.1 and its page becomes same-origin with the API.
-- `POST`, `PUT`, `PATCH` and `DELETE` requests are rejected when `Origin`
+- Every request except `GET`, `HEAD` and `OPTIONS` is rejected when `Origin`
   differs from `Host` or `Sec-Fetch-Site` is anything but `same-origin` or
   `none`. This stops cross-site form posts. Requests without these headers
-  (curl, scripts) pass, because browsers always send them on cross-origin
+  (curl, scripts) pass, because current browsers send them on cross-origin
   writes.
 
 The guard compares `Origin` with `Host` instead of a fixed port, so the Vite
