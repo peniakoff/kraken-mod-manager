@@ -72,6 +72,7 @@ import {
   getRegistryCacheFilePath,
 } from "./platform.js";
 import { RegistryService, RegistryServiceError } from "./registry-service.js";
+import { localRequestGuard } from "./request-guard.js";
 
 export interface AppDependencies {
   fileSystem: FileSystemPort;
@@ -124,6 +125,7 @@ export function createApp(version = "0.0.0", dependencies = createDefaultDepende
   const app = express();
 
   app.disable("x-powered-by");
+  app.use(localRequestGuard());
   // Modpack files can be large; every other route keeps the small limit.
   const defaultJson = express.json({ limit: "100kb" });
   const modpackJson = express.json({ limit: "1mb" });

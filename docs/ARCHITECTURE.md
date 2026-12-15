@@ -27,8 +27,24 @@ The local API is intentionally loopback-only, which keeps the service off the
 LAN and public internet. State-changing endpoints validate their input and
 constrain file-system access to an explicitly selected KSP installation.
 Archive installation validates hashes when present and rejects path traversal
-(Zip Slip). Explicit browser-origin / CSRF checks are not implemented yet;
-loopback binding is the primary remote-access control today.
+(Zip Slip).
+
+Loopback binding does not stop web pages open in the user's browser, so every
+request also passes a guard (`apps/backend/src/request-guard.ts`):
+
+- The `Host` header must name `127.0.0.1`, `localhost` or `[::1]` (any port).
+  This defeats DNS rebinding, where a foreign hostname is re-pointed at
+  127.0.0.1 and its page becomes same-origin with the API.
+- `POST`, `PUT`, `PATCH` and `DELETE` requests are rejected when `Origin`
+  differs from `Host` or `Sec-Fetch-Site` is anything but `same-origin` or
+  `none`. This stops cross-site form posts. Requests without these headers
+  (curl, scripts) pass, because browsers always send them on cross-origin
+  writes.
+
+The guard compares `Origin` with `Host` instead of a fixed port, so the Vite
+dev proxy (which keeps its own `Host`) works without configuration. No CSRF
+token is used: same-origin checks cover a loopback-only API without adding
+state to the contract.
 
 ## Install backups and the job journal
 
