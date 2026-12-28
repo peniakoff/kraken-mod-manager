@@ -14,7 +14,7 @@
     "@fontsource-variable/host-grotesk": "5.3.1",
     "@fontsource-variable/jetbrains-mono": "5.3.1",
     "@kraken/contracts": "workspace:*",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
